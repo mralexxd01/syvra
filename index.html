@@ -1,141 +1,1217 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="SYVRA está en desarrollo. Próximamente, una nueva forma de comunicarte.">
-  <title>SYVRA — Próximamente</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080b12;
-      --panel: rgba(17, 23, 36, .78);
-      --text: #f5f7fb;
-      --muted: #9aa5b8;
-      --accent: #a78bfa;
-      --accent2: #65d6c4;
-      --line: rgba(255,255,255,.1);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 15%, rgba(111, 76, 210, .22), transparent 38%),
-        radial-gradient(ellipse at 85% 80%, rgba(43, 174, 157, .13), transparent 34%),
-        var(--bg);
-      display: grid; place-items: center; padding: 28px 18px;
-    }
-    .shell { width: min(100%, 920px); }
-    header { display:flex; align-items:center; justify-content:space-between; margin-bottom: clamp(42px, 9vh, 90px); }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.22em; font-size:1.05rem; }
-    .brand-mark {
-      width:34px; height:34px; border:1px solid rgba(167,139,250,.65); border-radius:11px;
-      display:grid; place-items:center; color:var(--accent); font-size:18px;
-      box-shadow:0 0 28px rgba(167,139,250,.16);
-    }
-    .status { color:#b8f3e8; border:1px solid rgba(101,214,196,.25); background:rgba(101,214,196,.08);
-      border-radius:999px; padding:8px 12px; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; }
-    .status::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
-      background:var(--accent2); margin:0 8px 1px 0; box-shadow:0 0 12px var(--accent2); }
-    main { text-align:center; }
-    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.24em; font-size:.72rem; font-weight:700; margin:0 0 18px; }
-    h1 { margin:0; font-size:clamp(3.5rem, 12vw, 7.6rem); line-height:.95; letter-spacing:.12em; font-weight:850;
-      background:linear-gradient(115deg,#fff 15%,#c7b7ff 58%,#8ce8d8); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .subtitle { margin:24px auto 0; max-width:620px; color:#d6dbea; font-size:clamp(1.1rem,2.5vw,1.45rem); line-height:1.55; }
-    .description { max-width:620px; margin:14px auto 0; color:var(--muted); line-height:1.8; font-size:.98rem; }
-    .progress-wrap { width:min(100%,390px); margin:34px auto 0; text-align:left; }
-    .progress-label { display:flex; justify-content:space-between; color:#aeb8ca; font-size:.75rem; margin-bottom:10px; }
-    .track { height:5px; background:rgba(255,255,255,.09); border-radius:20px; overflow:hidden; }
-    .track span { display:block; width:38%; height:100%; border-radius:20px; background:linear-gradient(90deg,var(--accent),var(--accent2)); animation:glow 2.5s ease-in-out infinite alternate; }
-    @keyframes glow { from { opacity:.7; } to { opacity:1; box-shadow:0 0 16px rgba(101,214,196,.55); } }
-    .platforms { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:58px auto 0; max-width:700px; text-align:left; }
-    .platform { padding:22px; border:1px solid var(--line); background:var(--panel); border-radius:18px; backdrop-filter:blur(14px); }
-    .platform-top { display:flex; align-items:center; gap:11px; margin-bottom:12px; }
-    .platform-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(255,255,255,.07); font-size:19px; }
-    .platform h2 { font-size:1rem; margin:0; }
-    .platform p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.65; }
-    .platform strong { color:#e9e5ff; font-weight:650; }
-    .notice { max-width:700px; margin:14px auto 0; text-align:left; padding:17px 20px; border-radius:14px;
-      border:1px solid rgba(167,139,250,.2); background:rgba(167,139,250,.06); color:#b8c0d0; font-size:.82rem; line-height:1.7; }
-    .notice strong { color:#e3d9ff; }
-    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:34px 0 0; }
-    .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:0 20px;
-      border-radius:12px; text-decoration:none; font-size:.9rem; font-weight:700; transition:transform .2s,background .2s; }
-    .button:hover { transform:translateY(-2px); }
-    .primary { color:#0b0b14; background:#e9e3ff; }
-    .secondary { color:#e9edf7; border:1px solid var(--line); background:rgba(255,255,255,.04); }
-    footer { margin-top:70px; text-align:center; color:#687387; font-size:.75rem; }
-    footer a { color:#a99ae0; text-decoration:none; }
-    footer a:hover { text-decoration:underline; }
-    @media (max-width:620px) {
-      header { margin-bottom:55px; }
-      .platforms { grid-template-columns:1fr; margin-top:42px; }
-      .platform { padding:19px; }
-      .notice { font-size:.78rem; }
-      footer { margin-top:48px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <header>
-      <div class="brand"><span class="brand-mark">S</span><span>SYVRA</span></div>
-      <div class="status">En desarrollo</div>
-    </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090f">
 
-    <main>
-      <p class="eyebrow">Una nueva forma de conectar</p>
-      <h1>SYVRA</h1>
-      <p class="subtitle">Estamos construyendo algo nuevo.</p>
-      <p class="description">
-        SYVRA se encuentra actualmente en desarrollo. Estamos trabajando para ofrecerte
-        una experiencia de mensajería moderna, sencilla y cuidada al detalle.
-        Muy pronto compartiremos más novedades.
+<title>SYVRA — Conecta. Comunica. Comparte.</title>
+<meta name="description" content="SYVRA es una plataforma digital creada para conectar personas, compartir ideas y comunicarse.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<style>
+:root {
+  --bg: #09090f;
+  --surface: #11111b;
+  --surface2: #171724;
+  --purple: #9272ff;
+  --purple2: #7152e8;
+  --text: #f5f3ff;
+  --muted: #9291a6;
+  --border: rgba(255,255,255,.08);
+  --green: #63dba1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,9,15,.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a {
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 11px 19px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--surface2);
+}
+
+.btn-primary {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--purple2);
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  padding: 120px 0 105px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 350px;
+  background: var(--purple);
+  filter: blur(170px);
+  opacity: .16;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 760px;
+  margin: auto;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(146,114,255,.3);
+  background: rgba(146,114,255,.08);
+  border-radius: 30px;
+  color: #b7a5ff;
+  font-size: 12px;
+  margin-bottom: 27px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--purple);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--purple);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  font-weight: 800;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#b7a5ff,#7658ed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 580px;
+  margin: 25px auto 30px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.section-heading small {
+  color: var(--purple);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  margin-top: 10px;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* ANNOUNCEMENTS */
+
+.announcement-feature {
+  border: 1px solid rgba(146,114,255,.25);
+  background: linear-gradient(120deg,#17132a,#11111b);
+  padding: 28px;
+  border-radius: 17px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.announcement-feature::after {
+  content: "SYVRA";
+  position: absolute;
+  right: -15px;
+  bottom: -25px;
+  font-size: 90px;
+  font-weight: 800;
+  opacity: .035;
+  letter-spacing: 5px;
+  pointer-events: none;
+}
+
+.announcement-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.category {
+  display: inline-block;
+  font-size: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(146,114,255,.15);
+  color: #b9a7ff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.category.urgent {
+  background: rgba(255,83,83,.13);
+  color: #ff8585;
+}
+
+.category.normal {
+  background: rgba(146,114,255,.13);
+  color: #b9a7ff;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.announcement-feature h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.announcement-feature p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+  max-width: 750px;
+  overflow-wrap: anywhere;
+  position: relative;
+}
+
+.announcement-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+.announcement {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 14px;
+  transition: .2s;
+  min-width: 0;
+}
+
+.announcement:hover {
+  border-color: rgba(146,114,255,.4);
+  transform: translateY(-3px);
+}
+
+.announcement h3 {
+  font-size: 16px;
+  margin: 15px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.announcement p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.announcement-footer {
+  margin-top: 20px;
+  color: #85839a;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.empty-state,
+.loading-state,
+.error-state {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 35px 20px;
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.empty-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: var(--purple);
+}
+
+.loading-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--purple);
+  border-radius: 50%;
+  margin: 0 4px;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  to { opacity: .2; }
+}
+
+.announcement-count {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 36px;
+  margin: 12px 0 18px;
+  letter-spacing: -1px;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.about-panel {
+  background: linear-gradient(145deg,#19152a,#11111b);
+  border: 1px solid var(--border);
+  padding: 32px;
+  border-radius: 18px;
+}
+
+.about-panel h3 {
+  margin-bottom: 24px;
+}
+
+.feature {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(146,114,255,.13);
+  color: #b7a5ff;
+  flex-shrink: 0;
+  font-size: 19px;
+}
+
+.feature h4 {
+  font-size: 14px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+
+/* FEATURES */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 14px;
+  transition: .2s;
+}
+
+.feature-card:hover {
+  border-color: rgba(146,114,255,.35);
+  transform: translateY(-3px);
+}
+
+.feature-card .feature-icon {
+  margin-bottom: 18px;
+}
+
+.feature-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+  text-align: center;
+  padding: 55px 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(146,114,255,.2);
+  background: linear-gradient(120deg,#18132c,#11111b);
+}
+
+.cta h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  color: var(--muted);
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  margin-top: 70px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-text {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 85px 0 70px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .announcement-grid,
+  .about-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .about-text h2 {
+    font-size: 30px;
+  }
+
+  .announcement-feature {
+    padding: 22px;
+  }
+}
+
+@media(max-width:400px) {
+  .nav-buttons .btn {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+  <div class="container">
+    <nav>
+
+      <a href="#inicio" class="logo">SYV<span>RA</span></a>
+
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#anuncios">Anuncios</a>
+        <a href="#nosotros">Sobre SYVRA</a>
+        <a href="#funciones">Funciones</a>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="avisoLogin()">
+          Iniciar sesión
+        </button>
+
+        <button class="btn btn-primary" onclick="avisoLogin()">
+          Registrarse
+        </button>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+  <div class="container hero-content">
+
+    <div class="tag">
+      <span class="dot"></span>
+      UNA NUEVA FORMA DE CONECTAR
+    </div>
+
+    <h1>
+      Conecta con el mundo.<br>
+      <span class="gradient">Comunícate sin límites.</span>
+    </h1>
+
+    <p>
+      SYVRA es un espacio digital diseñado para conectar personas,
+      compartir ideas y mantenerte informado.
+      Todo lo que necesitas para comunicarte, en un mismo lugar.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#nosotros" class="btn btn-primary">
+        Descubrir SYVRA →
+      </a>
+
+      <a href="#anuncios" class="btn">
+        Ver novedades
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ANNOUNCEMENTS -->
+
+<section id="anuncios">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <small>ACTUALIDAD</small>
+      <h2>Tablón de anuncios</h2>
+      <p>
+        Información oficial, novedades y comunicados de SYVRA.
+      </p>
+    </div>
+
+    <!-- DESTACADO -->
+
+    <div id="featuredAnnouncement">
+      <div class="loading-state">
+        <span class="loading-dot"></span>
+        Cargando anuncios...
+      </div>
+    </div>
+
+    <!-- LISTADO -->
+
+    <div class="announcement-grid" id="announcementGrid">
+
+      <div class="loading-state">
+        <span class="loading-dot"></span>
+        Consultando el tablón de anuncios...
+      </div>
+
+    </div>
+
+    <div class="announcement-count" id="announcementCount"></div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="nosotros">
+
+  <div class="container about-grid">
+
+    <div class="about-text">
+
+      <small style="color:#a995ff;letter-spacing:2px">
+        CONOCE SYVRA
+      </small>
+
+      <h2>
+        Un espacio creado para
+        <span class="gradient">conectar.</span>
+      </h2>
+
+      <p>
+        SYVRA nace como un proyecto digital con el objetivo de
+        reunir diferentes herramientas de comunicación en una
+        plataforma moderna, accesible y sencilla de utilizar.
+
+        <br><br>
+
+        Queremos ofrecer un entorno donde las personas puedan
+        comunicarse, compartir información y mantenerse al día
+        de las novedades de su comunidad.
       </p>
 
-      <div class="progress-wrap" aria-label="Estado del proyecto: en desarrollo">
-        <div class="progress-label"><span>Estado del proyecto</span><span>En fase avanzada</span></div>
-        <div class="track"><span></span></div>
+    </div>
+
+    <div class="about-panel">
+
+      <h3>¿Qué encontrarás en SYVRA?</h3>
+
+      <div class="feature">
+        <div class="feature-icon">◈</div>
+        <div>
+          <h4>Comunicación</h4>
+          <p>
+            Un espacio pensado para facilitar las conversaciones.
+          </p>
+        </div>
       </div>
 
-      <section class="platforms" aria-label="Disponibilidad de SYVRA">
-        <article class="platform">
-          <div class="platform-top"><span class="platform-icon" aria-hidden="true">◈</span><h2>Android</h2></div>
-          <p><strong>Aplicación prevista.</strong> SYVRA estará disponible como aplicación para dispositivos Android cuando finalice su desarrollo y publicación.</p>
-        </article>
-        <article class="platform">
-          <div class="platform-top"><span class="platform-icon" aria-hidden="true">◎</span><h2>iPhone (iOS)</h2></div>
-          <p><strong>Acceso desde el navegador.</strong> En iPhone podrás utilizar SYVRA directamente desde Safari u otro navegador, sin necesidad de descargarla desde la App Store.</p>
-        </article>
-      </section>
-
-      <aside class="notice">
-        <strong>¿Por qué desde el navegador en iPhone?</strong><br>
-        Publicar y mantener una aplicación en la App Store requiere formar parte del Apple Developer Program,
-        que tiene una cuota anual (habitualmente 99 USD, con el importe final sujeto a impuestos y condiciones regionales).
-        Para evitar ese coste recurrente, la opción prevista para iPhone será la versión web de SYVRA.
-      </aside>
-
-      <div class="actions">
-        <a class="button primary" href="https://www.encantia.xyz/proyectos" target="_blank" rel="noopener noreferrer">
-          Consultar estado del proyecto <span aria-hidden="true">↗</span>
-        </a>
-        <a class="button secondary" href="https://www.encantia.xyz" target="_blank" rel="noopener noreferrer">
-          Encantia Studios
-        </a>
+      <div class="feature">
+        <div class="feature-icon">▤</div>
+        <div>
+          <h4>Información</h4>
+          <p>
+            Acceso a novedades, noticias y anuncios importantes.
+          </p>
+        </div>
       </div>
-    </main>
 
-    <footer>
-      <p>SYVRA · Un proyecto de <a href="https://www.encantia.xyz" target="_blank" rel="noopener noreferrer">Encantia Studios</a></p>
-      <p>© <span id="year"></span> Encantia Studios. Todos los derechos reservados.</p>
-    </footer>
+      <div class="feature">
+        <div class="feature-icon">✧</div>
+        <div>
+          <h4>Experiencia digital</h4>
+          <p>
+            Una interfaz intuitiva, moderna y adaptada a cada dispositivo.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
   </div>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="funciones">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <small>PLATAFORMA</small>
+      <h2>Mucho más que una aplicación</h2>
+      <p>
+        Un entorno digital con diferentes posibilidades.
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">⌘</div>
+        <h3>Mensajería</h3>
+        <p>
+          Comunícate con otras personas desde un entorno centralizado.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">▤</div>
+        <h3>Tablón de anuncios</h3>
+        <p>
+          Consulta comunicados oficiales y las últimas novedades.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">◎</div>
+        <h3>Perfiles</h3>
+        <p>
+          Dispón de un espacio propio dentro de la plataforma.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">✧</div>
+        <h3>Comunidad</h3>
+        <p>
+          Descubre nuevas formas de compartir e interactuar.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">◷</div>
+        <h3>Actualizaciones</h3>
+        <p>
+          Mantente informado sobre los cambios y mejoras.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">◇</div>
+        <h3>Multiplataforma</h3>
+        <p>
+          Una experiencia diseñada para distintos dispositivos.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+
+<section>
+
+  <div class="container">
+
+    <div class="cta">
+
+      <h2>El comienzo de algo nuevo.</h2>
+
+      <p>
+        SYVRA está preparando su llegada.<br>
+        Muy pronto podrás descubrir todo lo que tiene preparado.
+      </p>
+
+      <button class="btn btn-primary" onclick="avisoLogin()">
+        Próximamente
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container footer-content">
+
+    <div>
+      <div class="logo">SYV<span>RA</span></div>
+
+      <p class="footer-text">
+        Una nueva forma de conectar.<br>
+        © <span id="year"></span> SYVRA. Todos los derechos reservados.
+        <br>
+        Desarrollado por Encantia Studios.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#anuncios">Anuncios</a>
+      <a href="#nosotros">Sobre nosotros</a>
+      <a href="#funciones">Funciones</a>
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+/* =========================================
+   CONFIGURACIÓN DE SUPABASE
+========================================= */
+
+// La web se comunica con Supabase a través del Cloudflare Worker.
+// Las credenciales de Supabase permanecen únicamente en el Worker.
+const WORKER_URL = 'https://syvra-api.alexmfa011.workers.dev';
+
+/* =========================================
+   INICIALIZACIÓN
+========================================= */
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+function escapar(texto) {
+  return String(texto ?? '').replace(/[&<>"']/g, caracter => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[caracter]);
+}
+
+function formatearFecha(fecha) {
+  return new Date(fecha).toLocaleDateString('es-ES', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+}
+
+/* =========================================
+   CONEXIÓN
+========================================= */
+
+async function iniciarSupabase() {
+  try {
+    await cargarAnuncios();
+  } catch (error) {
+    console.error('Error iniciando SYVRA:', error);
+    mostrarError(
+      'No ha sido posible conectar con el servicio de anuncios.'
+    );
+  }
+}
+
+/* =========================================
+   CARGAR ANUNCIOS
+========================================= */
+
+async function cargarAnuncios() {
+
+  const grid = document.getElementById(
+    'announcementGrid'
+  );
+
+  const featured = document.getElementById(
+    'featuredAnnouncement'
+  );
+
+  const count = document.getElementById(
+    'announcementCount'
+  );
+
+  try {
+
+    const response = await fetch(`${WORKER_URL}/api/anuncios`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`El Worker respondió con HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error('La respuesta del Worker no tiene el formato esperado.');
+    }
+
+    if (!data || data.length === 0) {
+
+      featured.innerHTML = '';
+
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">◇</div>
+          <h3>No hay anuncios disponibles</h3>
+          <p>
+            Actualmente no hay comunicados publicados.
+            Vuelve pronto para consultar las novedades de SYVRA.
+          </p>
+        </div>
+      `;
+
+      count.textContent = '0 anuncios publicados';
+
+      return;
+    }
+
+    // Destacados primero
+    const destacados = data.filter(
+      anuncio => anuncio.destacado === true
+    );
+
+    const normales = data.filter(
+      anuncio => anuncio.destacado !== true
+    );
+
+    const ordenados = [
+      ...destacados,
+      ...normales
+    ];
+
+    // Primer anuncio destacado
+    const principal = ordenados[0];
+
+    featured.innerHTML = principal ? `
+      <article class="announcement-feature">
+
+        <div class="announcement-top">
+
+          <span class="category">
+            ${escapar(principal.categoria)}
+          </span>
+
+          <span class="date">
+            ${formatearFecha(principal.created_at)}
+          </span>
+
+        </div>
+
+        <h3>${escapar(principal.titulo)}</h3>
+
+        <p>${escapar(principal.contenido).replace(/\n/g, '<br>')}</p>
+
+        <div class="announcement-footer">
+          <span>${escapar(principal.autor)}</span>
+          <span>${principal.destacado ? '★ Anuncio destacado' : ''}</span>
+        </div>
+
+      </article>
+    ` : '';
+
+    // Resto de anuncios
+    const restantes = ordenados.slice(1);
+
+    if (restantes.length === 0) {
+
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">✧</div>
+          <h3>Eso es todo por ahora</h3>
+          <p>
+            No hay más anuncios publicados.
+          </p>
+        </div>
+      `;
+
+    } else {
+
+      grid.innerHTML = restantes.map(anuncio => {
+
+        const prioridad =
+          anuncio.prioridad === 'urgente'
+            ? 'urgent'
+            : 'normal';
+
+        return `
+          <article class="announcement">
+
+            <div class="announcement-top">
+
+              <span class="category">
+                ${escapar(anuncio.categoria)}
+              </span>
+
+              ${anuncio.prioridad === 'urgente'
+                ? '<span class="category urgent">URGENTE</span>'
+                : ''}
+
+            </div>
+
+            <h3>${escapar(anuncio.titulo)}</h3>
+
+            <p>${escapar(anuncio.contenido).replace(/\n/g, '<br>')}</p>
+
+            <div class="announcement-footer">
+              <span>${escapar(anuncio.autor)}</span>
+              <span>${formatearFecha(anuncio.created_at)}</span>
+            </div>
+
+          </article>
+        `;
+
+      }).join('');
+
+    }
+
+    count.textContent =
+      `${data.length} anuncio${data.length === 1 ? '' : 's'} publicado${data.length === 1 ? '' : 's'}`;
+
+  } catch (error) {
+
+    console.error('Error cargando anuncios:', error);
+
+    mostrarError(
+      'No se pudieron cargar los anuncios. Inténtalo más tarde.'
+    );
+
+  }
+
+}
+
+/* =========================================
+   ERRORES
+========================================= */
+
+function mostrarError(mensaje) {
+
+  document.getElementById(
+    'featuredAnnouncement'
+  ).innerHTML = '';
+
+  document.getElementById(
+    'announcementGrid'
+  ).innerHTML = `
+    <div class="error-state">
+      <div class="empty-icon">!</div>
+      <h3>No se pudo cargar el tablón</h3>
+      <p>${escapar(mensaje)}</p>
+    </div>
+  `;
+
+}
+
+/* =========================================
+   BOTONES DE ACCESO
+========================================= */
+
+function avisoLogin() {
+
+  alert(
+    'SYVRA todavía está en desarrollo. El acceso estará disponible próximamente.'
+  );
+
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('visible');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+/* =========================================
+   INICIAR
+========================================= */
+
+iniciarSupabase();
+
+</script>
+
 </body>
 </html>
